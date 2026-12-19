@@ -154,6 +154,19 @@ Suggested reading order for a first-time reader:
 
 See `CONTRIBUTING.md` for the branching model, commit conventions, documentation requirements, and review expectations.
 
+## What you can learn here
+
+Real-time STM32F401RE firmware under FreeRTOS with micro-ROS:
+
+- a 1 kHz cooperative main loop (executor spin → IMU read → publish → deadman + PWM update);
+- a BNO085 IMU over I²C at ~100 Hz, published over micro-ROS / XRCE-DDS on UART;
+- TIM2 PWM driving a steering servo and a Quicrun ESC;
+- a minimal ISR layer with a 2 KiB lock-free UART RX ring;
+- defense-in-depth actuator safety — fault handlers reset to PWM-neutral, and a 500 ms
+  command-silence deadman returns PWM to 1500 µs.
+
+A worked reference for running micro-ROS on a bare STM32 with safety as a first-class concern.
+
 ## License
 
 Apache License, Version 2.0. See `LICENSE`.
